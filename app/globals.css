@@ -46,9 +46,13 @@
   --color-gold-sand: #f6e7c8;
   --color-gold-text: #8a5a00;
   --color-all-free: #0b7a55;
+  --color-danger-border: #f3c9c9;
+  --color-cell-outside: #fafbfd;
 
   --text-display: 36px;
   --text-display--letter-spacing: -0.02em;
+  --text-page-title: 26px;
+  --text-page-title--line-height: 1.25;
   --text-headline: 28px;
   --text-headline--letter-spacing: -0.02em;
   --text-title: 22px;
@@ -86,7 +90,7 @@
   --destructive: #b42318;
   --border: #e3e8ee;
   --input: #e3e8ee;
-  --ring: #2453e0;
+  --ring: oklch(0.707 0.165 254.624);
 }
 
 @layer base {

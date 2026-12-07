@@ -12,7 +12,7 @@ export function EmailInvitesSwitch({ email, isChecked, onCheckedChange }: EmailI
     <div className="flex items-center justify-between gap-3 rounded-xl border border-border px-3.5 py-3">
       <div>
         <Label htmlFor="email-invites" className="text-sm font-medium text-ink">
-          Email me new hangouts
+          Email me new links
         </Label>
         <p className="mt-0.5 text-caption text-ink-muted">Sent to {email}</p>
       </div>

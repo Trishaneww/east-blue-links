@@ -14,7 +14,7 @@ export function JoinInvite({ owner, crewSize, signIn }: JoinInviteProps) {
     <WelcomeScreen>
       <InviteHeadline owner={owner} crewSize={crewSize} />
       <form action={signIn} className="mt-auto pt-8">
-        <SubmitButton size="lg" className="h-12 w-full text-body">
+        <SubmitButton size="lg" className="w-full">
           Get started
         </SubmitButton>
       </form>

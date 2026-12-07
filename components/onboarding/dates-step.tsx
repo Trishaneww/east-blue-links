@@ -19,7 +19,7 @@ export function DatesStep({ form, update }: DatesStepProps) {
         <HomeDatesFields form={form} update={update}>
           <Button
             variant="outline"
-            className="h-9 self-start rounded-full px-3.5 text-label text-ink-secondary"
+            size="sm" className="self-start rounded-full px-3 text-ink-secondary"
             onClick={() => update({ homeFrom: CALENDAR_START_DATE, homeTo: CALENDAR_END_DATE })}
           >
             I&apos;m here the whole time

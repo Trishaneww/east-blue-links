@@ -1,0 +1,1 @@
+ALTER TABLE "profiles" ADD CONSTRAINT "profiles_onboarded_complete" CHECK ("profiles"."onboarded_at" IS NULL OR ("profiles"."home_from" IS NOT NULL AND "profiles"."home_to" IS NOT NULL AND "profiles"."avatar_id" IS NOT NULL));

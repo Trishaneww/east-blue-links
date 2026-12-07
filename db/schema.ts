@@ -78,6 +78,10 @@ export const profiles = pgTable(
   (table) => [
     check("profiles_avatar_id_known", sql`${table.avatarId} IN (${sql.raw(AVATAR_SQL_LIST)})`),
     check("profiles_home_to_after_home_from", sql`${table.homeTo} >= ${table.homeFrom}`),
+    check(
+      "profiles_onboarded_complete",
+      sql`${table.onboardedAt} IS NULL OR (${table.homeFrom} IS NOT NULL AND ${table.homeTo} IS NOT NULL AND ${table.avatarId} IS NOT NULL)`,
+    ),
   ],
 );
 

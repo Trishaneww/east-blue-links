@@ -8,6 +8,13 @@
       "when": 1796658187537,
       "tag": "0000_init",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796659881979,
+      "tag": "0001_profiles_onboarded_complete",
+      "breakpoints": true
     }
   ]
 }

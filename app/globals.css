@@ -36,6 +36,15 @@
   --color-brand: #2453e0;
   --color-brand-text: #1c3fb8;
   --color-brand-soft: #edf2ff;
+  --color-brand-faded: #9db4f2;
+  --color-control-off: #d5dce6;
+  --color-busy: #ebeef1;
+  --color-not-home: #b3bdcb;
+  --color-taken: #a3aebd;
+  --color-taken-border: #c5cedb;
+  --color-gold-soft: #fff8e6;
+  --color-gold-sand: #f6e7c8;
+  --color-gold-text: #8a5a00;
   --color-all-free: #0b7a55;
 
   --text-display: 36px;

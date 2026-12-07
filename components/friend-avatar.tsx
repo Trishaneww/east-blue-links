@@ -2,8 +2,9 @@ import { getImageProps } from "next/image";
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { AVATAR_SIZES, type AvatarSize } from "@/constants/avatar-sizes";
-import { AVATAR_OPTIONS, type AvatarId } from "@/constants/avatars";
+import type { AvatarId } from "@/constants/avatars";
 import { DEFAULT_FRIEND_COLOR, FRIEND_COLORS } from "@/constants/friend-colors";
+import { findAvatarOption } from "@/lib/avatars";
 import { formatInitial } from "@/lib/formatters";
 import { cn } from "@/lib/utils";
 
@@ -18,7 +19,7 @@ interface FriendAvatarProps {
 
 export function FriendAvatar({ friendId, name, avatarId, size = "sm", hasRing = false, className }: FriendAvatarProps) {
   const { pixels, className: sizeClassName } = AVATAR_SIZES[size];
-  const avatarOption = AVATAR_OPTIONS.find((option) => option.id === avatarId);
+  const avatarOption = findAvatarOption(avatarId);
   const imageProps = avatarOption
     ? getImageProps({ src: avatarOption.imagePath, alt: name, width: pixels, height: pixels }).props
     : null;

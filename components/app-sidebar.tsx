@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 import { EastBlueLogo } from '@/components/east-blue-logo';
 import { FriendAvatar } from '@/components/friend-avatar';
 import { ProfileSheet } from '@/components/profile-sheet';
+import { SidebarTrips, type SidebarTrip } from '@/components/sidebar-trips';
 import { NAVIGATION_ITEMS } from '@/constants/navigation';
 import type { CrewMember } from '@/lib/crew';
 import { formatMonthDay } from '@/lib/formatters';
@@ -16,12 +17,14 @@ import { cn } from '@/lib/utils';
 interface AppSidebarProps {
   currentCrewMember: CrewMember;
   crewMembers: CrewMember[];
+  trips: SidebarTrip[];
   profileSettings: ProfileSettings;
 }
 
 export function AppSidebar({
   currentCrewMember,
   crewMembers,
+  trips,
   profileSettings,
 }: AppSidebarProps) {
   const pathname = usePathname();
@@ -51,6 +54,8 @@ export function AppSidebar({
           );
         })}
       </nav>
+
+      <SidebarTrips trips={trips} />
 
       <section>
         <h2 className="mb-1.5 ml-2 text-label font-medium tracking-normal text-ink-muted">

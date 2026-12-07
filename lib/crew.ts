@@ -1,0 +1,44 @@
+import "server-only";
+
+import type { AvatarId } from "@/constants/avatars";
+import { db } from "@/db/client";
+import { profiles } from "@/db/schema";
+import { getFriends } from "@/lib/friends";
+
+export interface CrewMember {
+  id: string;
+  name: string;
+  isOwner: boolean;
+  avatarId: AvatarId | null;
+  homeFrom: string | null;
+  hasOnboarded: boolean;
+}
+
+export async function listCrewMembers(): Promise<CrewMember[]> {
+  const profileRows = await db.select().from(profiles);
+  const profilesByFriendId = new Map(profileRows.map((profile) => [profile.friendId, profile]));
+
+  return getFriends().map((friend) => {
+    const profile = profilesByFriendId.get(friend.id);
+    return {
+      id: friend.id,
+      name: friend.name,
+      isOwner: friend.isOwner,
+      avatarId: profile?.avatarId ?? null,
+      homeFrom: profile?.homeFrom ?? null,
+      hasOnboarded: Boolean(profile?.onboardedAt),
+    };
+  });
+}
+
+export function findCrewMember(crewMembers: CrewMember[], friendId: string) {
+  const crewMember = crewMembers.find((member) => member.id === friendId);
+  if (!crewMember) throw new Error(`No crew member with id ${friendId}`);
+  return crewMember;
+}
+
+export function findCrewOwner(crewMembers: CrewMember[]) {
+  const owner = crewMembers.find((member) => member.isOwner);
+  if (!owner) throw new Error("The crew has no owner");
+  return owner;
+}

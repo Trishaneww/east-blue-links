@@ -3,6 +3,7 @@ import {
   SCRAPBOOK_FEATURED_PHOTO_MIN_COUNT,
   SCRAPBOOK_PREVIEW_COUNT,
 } from '@/constants/photos';
+import { formatWeekdayDateRange } from '@/lib/formatters';
 import type { ScrapbookPhoto } from '@/lib/photos';
 
 export interface ScrapbookGroup {
@@ -59,6 +60,34 @@ function buildPlanFolderName(title: string, startDate: string) {
 
 interface PlanDates {
   startDate: string;
+}
+
+interface SuggestablePlan extends PlanDates {
+  id: string;
+  title: string;
+  endDate: string;
+}
+
+export interface PhotoPlanOption {
+  id: string;
+  title: string;
+  datesLabel: string;
+  photoCount: number;
+}
+
+export function buildPhotoPlanOptions(
+  plans: SuggestablePlan[],
+  scrapbookPhotos: ScrapbookPhoto[],
+  todayIsoDate: string,
+): PhotoPlanOption[] {
+  const suggestedPlans = listPhotoPlanSuggestions(plans, todayIsoDate);
+  const photoCountByEventId = countPhotosByPlan(scrapbookPhotos);
+  return suggestedPlans.map((plan) => ({
+    id: plan.id,
+    title: plan.title,
+    datesLabel: formatWeekdayDateRange(plan.startDate, plan.endDate),
+    photoCount: photoCountByEventId.get(plan.id) ?? 0,
+  }));
 }
 
 /** Lists the plans most likely to have photos: hangouts that already started, latest first, then upcoming ones soonest first. */

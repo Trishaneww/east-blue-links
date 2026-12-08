@@ -7,11 +7,12 @@ import type { Photo } from '@/lib/photos';
 
 interface PlanPhotosProps {
   eventId: string;
+  currentFriendId: string;
   planPhotos: Photo[];
   crewMembersById: Map<string, CrewMember>;
 }
 
-export function PlanPhotos({ eventId, planPhotos, crewMembersById }: PlanPhotosProps) {
+export function PlanPhotos({ eventId, currentFriendId, planPhotos, crewMembersById }: PlanPhotosProps) {
   return (
     <section className="rounded-xl border border-border bg-background p-4">
       <div className="flex items-center justify-between">
@@ -31,6 +32,7 @@ export function PlanPhotos({ eventId, planPhotos, crewMembersById }: PlanPhotosP
             <PhotoTile
               key={photo.id}
               photo={photo}
+              currentFriendId={currentFriendId}
               crewMembersById={crewMembersById}
               sizes="(min-width: 1024px) 200px, 33vw"
               className="aspect-square"

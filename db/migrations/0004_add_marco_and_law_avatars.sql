@@ -1,0 +1,2 @@
+ALTER TABLE "profiles" DROP CONSTRAINT "profiles_avatar_id_known";--> statement-breakpoint
+ALTER TABLE "profiles" ADD CONSTRAINT "profiles_avatar_id_known" CHECK ("profiles"."avatar_id" IN ('luffy', 'zoro', 'chopper', 'nami', 'usopp', 'sanji', 'robin', 'ace', 'buggy', 'bonclay', 'laboon', 'marco', 'law'));

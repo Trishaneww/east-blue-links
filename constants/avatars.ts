@@ -10,6 +10,8 @@ const AVATAR_CHARACTERS = {
   buggy: { name: "Buggy", tint: "#FBE9E9" },
   bonclay: { name: "Bon Clay", tint: "#F1ECFB" },
   laboon: { name: "Laboon", tint: "#E6F0FA" },
+  marco: { name: "Marco", tint: "#E3F4F7" },
+  law: { name: "Law", tint: "#EEF0F3" },
 } as const;
 
 export type AvatarId = keyof typeof AVATAR_CHARACTERS;

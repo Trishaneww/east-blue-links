@@ -1,27 +1,19 @@
 'use client';
 
-import { Camera, Loader2Icon } from 'lucide-react';
-
+import { AddPhotosLabel } from '@/components/photos/add-photos-label';
+import { PhotoFileInput } from '@/components/photos/photo-file-input';
 import { Button } from '@/components/ui/button';
 import { usePhotoUpload } from '@/hooks/use-photo-upload';
 
 export function AddPhotosButton({ eventId }: { eventId: string }) {
-  const { fileInputRef, isUploading, choosePhotos, uploadChosenPhotos } = usePhotoUpload(eventId);
+  const { fileInputRef, isUploading, choosePhotos, uploadChosenPhotos } = usePhotoUpload();
 
   return (
     <>
-      <Button variant="outline" size="lg" disabled={isUploading} onClick={choosePhotos} className="text-label">
-        {isUploading ? <Loader2Icon className="animate-spin" /> : <Camera strokeWidth={1.8} />}
-        {isUploading ? 'Adding…' : 'Add photos'}
+      <Button variant="outline" size="lg" disabled={isUploading} onClick={() => choosePhotos(eventId)} className="text-label">
+        <AddPhotosLabel isUploading={isUploading} />
       </Button>
-      <input
-        ref={fileInputRef}
-        type="file"
-        accept="image/*"
-        multiple
-        hidden
-        onChange={uploadChosenPhotos}
-      />
+      <PhotoFileInput ref={fileInputRef} onChange={uploadChosenPhotos} />
     </>
   );
 }

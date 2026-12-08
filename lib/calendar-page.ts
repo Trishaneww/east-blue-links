@@ -3,6 +3,7 @@ import "server-only";
 import { ACTIVITY_PANEL_LIMIT } from "@/constants/activity";
 import { listActivityEntries } from "@/lib/activity";
 import { buildCrewMembersById, listCrewMembers } from "@/lib/crew";
+import { findNextUpEvent } from "@/lib/event-schedule";
 import { listVisibleEvents } from "@/lib/events";
 import type { Friend } from "@/lib/friends";
 import { listPlansWaitingOnFriend } from "@/lib/rsvps";
@@ -19,6 +20,7 @@ export async function loadCalendarPage(friend: Friend) {
   return {
     events,
     waitingEvents: listPlansWaitingOnFriend(events, friend.id, todayIsoDate),
+    nextUpEvent: findNextUpEvent(events, todayIsoDate),
     crewMembers,
     crewMembersById: buildCrewMembersById(crewMembers),
     activityEntries,

@@ -46,6 +46,10 @@ export function listAgendaDays(weekDates: string[], events: CalendarEvent[]) {
     );
 }
 
+export function findNextUpEvent(events: CalendarEvent[], todayIsoDate: string) {
+  return events.find((event) => event.endDate >= todayIsoDate) ?? null;
+}
+
 export function formatEventTime(event: CalendarEvent) {
   if (event.isAllDay || !event.startTime) return 'All day';
   return formatTimeRange(event.startTime, event.endTime);

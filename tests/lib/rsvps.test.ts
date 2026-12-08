@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import {
   findRsvpStatus,
+  formatRsvpCounts,
   groupRsvpsByStatus,
   listGoingFriendIds,
   listPlanAudienceIds,
@@ -137,5 +138,26 @@ describe('listPlansWaitingOnFriend', () => {
     expect(
       listPlansWaitingOnFriend([ended, endsToday, tripUnderway], 'justin', today),
     ).toEqual([endsToday, tripUnderway]);
+  });
+});
+
+describe('formatRsvpCounts', () => {
+  it('counts who’s going and who’s a maybe', () => {
+    const event = buildCalendarEvent({
+      rsvps: [
+        { friendId: 'justin', status: 'in' },
+        { friendId: 'archer', status: 'in' },
+        { friendId: 'mark', status: 'maybe' },
+        { friendId: 'nayer', status: 'cant' },
+      ],
+    });
+    expect(formatRsvpCounts(event)).toBe('2 going, 1 maybe');
+  });
+
+  it('leaves out maybes when there are none, and says when nobody has answered', () => {
+    expect(
+      formatRsvpCounts(buildCalendarEvent({ rsvps: [{ friendId: 'justin', status: 'in' }] })),
+    ).toBe('1 going');
+    expect(formatRsvpCounts(buildCalendarEvent())).toBe('No answers yet');
   });
 });

@@ -1,4 +1,4 @@
-import type { RsvpGroup } from '@/constants/rsvps';
+import type { RsvpGroup, RsvpStatus } from '@/constants/rsvps';
 import type { CrewMember } from '@/lib/crew';
 import type { CalendarEvent } from '@/lib/events';
 
@@ -6,6 +6,19 @@ export type RsvpGroups = Record<RsvpGroup, string[]>;
 
 export function findRsvpStatus(event: CalendarEvent, friendId: string) {
   return event.rsvps.find((rsvp) => rsvp.friendId === friendId)?.status ?? null;
+}
+
+export function formatRsvpCounts(event: CalendarEvent) {
+  const goingCount = countRsvps(event, 'in');
+  const maybeCount = countRsvps(event, 'maybe');
+  if (goingCount === 0 && maybeCount === 0) return 'No answers yet';
+  const counts = [`${goingCount} going`];
+  if (maybeCount > 0) counts.push(`${maybeCount} maybe`);
+  return counts.join(', ');
+}
+
+function countRsvps(event: CalendarEvent, status: RsvpStatus) {
+  return event.rsvps.filter((rsvp) => rsvp.status === status).length;
 }
 
 export function listGoingFriendIds(event: CalendarEvent) {

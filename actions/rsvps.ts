@@ -1,7 +1,7 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
-import { redirect } from 'next/navigation';
+import { redirect, RedirectType } from 'next/navigation';
 
 import { requireCurrentFriend } from '@/lib/current-friend';
 import { findFriendByToken } from '@/lib/friends';
@@ -30,5 +30,5 @@ export async function confirmEmailRsvp(token: string, eventId: string, formData:
 
   await startSession(friend.id, friend.tokenVersion);
   revalidatePath('/', 'layout');
-  redirect(`/plans/${eventId}?rsvp=${status}`);
+  redirect(`/plans/${eventId}?rsvp=${status}`, RedirectType.replace);
 }

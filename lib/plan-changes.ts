@@ -29,6 +29,12 @@ export function buildPlanChanges(existingEvent: CalendarEvent, nextPlan: PlanVal
   return Object.keys(changes).length > 0 ? changes : null;
 }
 
+const SCHEDULE_FIELDS: TrackedPlanField[] = ["startDate", "endDate", "isAllDay", "startTime", "endTime"];
+
+export function hasScheduleChange(changes: PlanChanges) {
+  return SCHEDULE_FIELDS.some((field) => field in changes);
+}
+
 function normalizeFieldValue(field: TrackedPlanField, value: unknown) {
   // Postgres returns times as HH:MM:SS while the form sends HH:MM; compare them at minute precision.
   if ((field === "startTime" || field === "endTime") && typeof value === "string") return value.slice(0, 5);

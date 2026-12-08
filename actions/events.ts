@@ -2,14 +2,16 @@
 
 import { and, eq, isNotNull, isNull } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
+import { after } from "next/server";
 import { z } from "zod";
 
 import { db } from "@/db/client";
 import { activity, eventInvites, events, rsvps } from "@/db/schema";
 import { requireCurrentFriend } from "@/lib/current-friend";
-import { buildPlanChanges } from "@/lib/plan-changes";
 import { findVisibleEvent } from "@/lib/events";
 import { getFriends } from "@/lib/friends";
+import { buildPlanChanges, hasScheduleChange } from "@/lib/plan-changes";
+import { sendPlanEmails } from "@/lib/plan-emails";
 import { listLockedInviteeIds, planSchema, type PlanForm, type PlanValues } from "@/lib/plan-form";
 
 type Transaction = Parameters<Parameters<typeof db.transaction>[0]>[0];
@@ -32,6 +34,7 @@ export async function createEvent(input: PlanForm) {
     return createdEvent.id;
   });
 
+  after(() => sendPlanEmails("invite", eventId, friend.id));
   revalidatePath("/", "layout");
   return { eventId };
 }
@@ -57,6 +60,7 @@ export async function updateEvent(eventId: string, input: PlanForm) {
     await transaction.insert(activity).values({ eventId: existingEvent.id, friendId: friend.id, action: "edited", changes });
   });
 
+  if (hasScheduleChange(changes)) after(() => sendPlanEmails("update", existingEvent.id, friend.id, existingEvent));
   revalidatePath("/", "layout");
 }
 

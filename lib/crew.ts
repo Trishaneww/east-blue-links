@@ -12,6 +12,7 @@ export interface CrewMember {
   isOwner: boolean;
   avatarId: AvatarId | null;
   homeFrom: string | null;
+  homeTo: string | null;
   hasOnboarded: boolean;
 }
 
@@ -29,6 +30,7 @@ export const listCrewMembers = cache(async (): Promise<CrewMember[]> => {
       isOwner: friend.isOwner,
       avatarId: profile?.avatarId ?? null,
       homeFrom: profile?.homeFrom ?? null,
+      homeTo: profile?.homeTo ?? null,
       hasOnboarded: Boolean(profile?.onboardedAt),
     };
   });
@@ -43,6 +45,13 @@ export function formatCrewMemberName(
   friendId: string,
 ) {
   return crewMembersById.get(friendId)?.name ?? 'someone';
+}
+
+export function findCrewMemberAvatarId(
+  crewMembersById: Map<string, CrewMember>,
+  friendId: string,
+) {
+  return crewMembersById.get(friendId)?.avatarId ?? null;
 }
 
 export function findCrewMember(crewMembers: CrewMember[], friendId: string) {

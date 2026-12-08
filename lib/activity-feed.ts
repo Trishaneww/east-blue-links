@@ -1,12 +1,13 @@
 import { parseISO, subDays } from 'date-fns';
 
-import { RSVP_STATUS_PHRASES, type RsvpStatus } from '@/constants/activity';
+import { RSVP_STATUS_PHRASES } from '@/constants/activity';
 import type { AvatarId } from '@/constants/avatars';
 import {
   EVENT_TYPE_LABELS,
   EVENT_VISIBILITY_OPTIONS,
   type EventType,
 } from '@/constants/events';
+import type { RsvpStatus } from '@/constants/rsvps';
 import type { ActivityChanges, ActivityEntry } from '@/lib/activity';
 import { findAvatarOption } from '@/lib/avatars';
 import { formatCrewMemberName, type CrewMember } from '@/lib/crew';

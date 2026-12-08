@@ -17,6 +17,7 @@ export interface DayTheme {
   labelBackground: string | null;
   pillIconColor: string;
   cellIconColor: string;
+  showsOnWeekTab: boolean;
 }
 
 const CHAMPAGNE_BUBBLES =
@@ -40,6 +41,7 @@ export const DAY_THEMES: DayTheme[] = [
     labelBackground: null,
     pillIconColor: '#B07A00',
     cellIconColor: '#B07A00',
+    showsOnWeekTab: false,
   },
   {
     type: 'christmas',
@@ -56,6 +58,7 @@ export const DAY_THEMES: DayTheme[] = [
     labelBackground: '#C0262D',
     pillIconColor: '#C0262D',
     cellIconColor: '#FFFFFF',
+    showsOnWeekTab: false,
   },
   {
     type: 'new-year',
@@ -72,6 +75,7 @@ export const DAY_THEMES: DayTheme[] = [
     labelBackground: null,
     pillIconColor: '#5C4310',
     cellIconColor: '#5C4310',
+    showsOnWeekTab: false,
   },
   {
     type: 'vegas',
@@ -88,5 +92,6 @@ export const DAY_THEMES: DayTheme[] = [
     labelBackground: null,
     pillIconColor: '#C2185B',
     cellIconColor: '#C2185B',
+    showsOnWeekTab: true,
   },
 ];

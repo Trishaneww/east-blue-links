@@ -14,12 +14,19 @@ import {
 } from 'drizzle-orm';
 
 import { db } from '@/db/client';
-import { eventInvites, events } from '@/db/schema';
+import type { RsvpStatus } from '@/constants/rsvps';
+import { eventInvites, events, rsvps } from '@/db/schema';
 
 export type EventRow = typeof events.$inferSelect;
 
+export interface EventRsvp {
+  friendId: string;
+  status: RsvpStatus;
+}
+
 export interface CalendarEvent extends EventRow {
   invitedFriendIds: string[];
+  rsvps: EventRsvp[];
 }
 
 /**
@@ -55,7 +62,7 @@ export async function listVisibleEvents(friendId: string) {
       sql`${events.startTime} ASC NULLS FIRST`,
       asc(events.createdAt),
     );
-  return enrichWithInvites(eventRows);
+  return enrichWithInvitesAndRsvps(eventRows);
 }
 
 export async function listVisibleTrips(friendId: string) {
@@ -93,33 +100,55 @@ export async function findVisibleEvent(
       ),
     );
   if (!eventRow) return null;
-  const [calendarEvent] = await enrichWithInvites([eventRow]);
+  const [calendarEvent] = await enrichWithInvitesAndRsvps([eventRow]);
   return calendarEvent;
 }
 
-async function enrichWithInvites(
+async function enrichWithInvitesAndRsvps(
   eventRows: EventRow[],
 ): Promise<CalendarEvent[]> {
+  const eventIds = eventRows.map((event) => event.id);
   const invitedEventIds = eventRows
     .filter((event) => event.visibility === 'invited')
     .map((event) => event.id);
-  const inviteRows = invitedEventIds.length
-    ? await db
-        .select()
-        .from(eventInvites)
-        .where(inArray(eventInvites.eventId, invitedEventIds))
-    : [];
+  const [inviteRows, rsvpRows] = await Promise.all([
+    invitedEventIds.length
+      ? db
+          .select()
+          .from(eventInvites)
+          .where(inArray(eventInvites.eventId, invitedEventIds))
+      : [],
+    eventIds.length
+      ? db
+          .select()
+          .from(rsvps)
+          .where(inArray(rsvps.eventId, eventIds))
+          .orderBy(asc(rsvps.updatedAt))
+      : [],
+  ]);
 
-  const invitedFriendIdsByEventId = new Map<string, string[]>();
-  for (const invite of inviteRows) {
-    const invitedFriendIds =
-      invitedFriendIdsByEventId.get(invite.eventId) ?? [];
-    invitedFriendIds.push(invite.friendId);
-    invitedFriendIdsByEventId.set(invite.eventId, invitedFriendIds);
-  }
+  const invitedFriendIdsByEventId = groupByEventId(inviteRows, (invite) => invite.friendId);
+  const rsvpsByEventId = groupByEventId(rsvpRows, (rsvp) => ({
+    friendId: rsvp.friendId,
+    status: rsvp.status,
+  }));
 
   return eventRows.map((event) => ({
     ...event,
     invitedFriendIds: (invitedFriendIdsByEventId.get(event.id) ?? []).sort(),
+    rsvps: rsvpsByEventId.get(event.id) ?? [],
   }));
+}
+
+function groupByEventId<Row extends { eventId: string }, Value>(
+  rows: Row[],
+  pickValue: (row: Row) => Value,
+) {
+  const valuesByEventId = new Map<string, Value[]>();
+  for (const row of rows) {
+    const values = valuesByEventId.get(row.eventId) ?? [];
+    values.push(pickValue(row));
+    valuesByEventId.set(row.eventId, values);
+  }
+  return valuesByEventId;
 }

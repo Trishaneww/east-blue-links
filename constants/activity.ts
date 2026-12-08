@@ -1,3 +1,5 @@
+import type { RsvpStatus } from '@/constants/rsvps';
+
 export const ACTIVITY_ACTIONS = [
   'created',
   'edited',
@@ -27,9 +29,6 @@ export const ACTIVITY_FILTERS: {
 
 export const ACTIVITY_PANEL_LIMIT = 4;
 export const ACTIVITY_FEED_LIMIT = 100;
-
-export const RSVP_STATUSES = ['in', 'maybe', 'cant'] as const;
-export type RsvpStatus = (typeof RSVP_STATUSES)[number];
 
 export const RSVP_STATUS_PHRASES: Record<RsvpStatus, string> = {
   in: 'is in for',

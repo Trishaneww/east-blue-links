@@ -8,7 +8,7 @@ import "./globals.css";
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
-  weight: ["400", "500"],
+  axes: ["opsz"],
   fallback: ["system-ui", "-apple-system", "Segoe UI", "sans-serif"],
 });
 

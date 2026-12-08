@@ -1,5 +1,5 @@
 import "server-only";
-import { and, asc, eq } from "drizzle-orm";
+import { and, asc, between, eq } from "drizzle-orm";
 
 import { db } from "@/db/client";
 import { availability } from "@/db/schema";
@@ -13,6 +13,13 @@ export async function listBusyDates(friendId: string) {
     .where(and(eq(availability.friendId, friendId), eq(availability.status, "busy")))
     .orderBy(asc(availability.date));
   return busyRows.map((row) => row.date);
+}
+
+export async function listAvailabilityBetween(startDate: string, endDate: string) {
+  return db
+    .select({ friendId: availability.friendId, date: availability.date, status: availability.status })
+    .from(availability)
+    .where(between(availability.date, startDate, endDate));
 }
 
 export function buildHomeAvailabilityRows(friendId: string, { homeFrom, homeTo }: HomeDates, busyDates: Set<string>) {

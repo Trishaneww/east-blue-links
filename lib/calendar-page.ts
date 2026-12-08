@@ -5,6 +5,7 @@ import { listActivityEntries } from "@/lib/activity";
 import { buildCrewMembersById, listCrewMembers } from "@/lib/crew";
 import { listVisibleEvents } from "@/lib/events";
 import type { Friend } from "@/lib/friends";
+import { listPlansWaitingOnFriend } from "@/lib/rsvps";
 import { getTodayIsoDate } from "@/lib/today";
 
 export async function loadCalendarPage(friend: Friend) {
@@ -14,12 +15,14 @@ export async function loadCalendarPage(friend: Friend) {
     listActivityEntries(friend.id, { limit: ACTIVITY_PANEL_LIMIT }),
   ]);
 
+  const todayIsoDate = getTodayIsoDate();
   return {
     events,
+    waitingEvents: listPlansWaitingOnFriend(events, friend.id, todayIsoDate),
     crewMembers,
     crewMembersById: buildCrewMembersById(crewMembers),
     activityEntries,
-    todayIsoDate: getTodayIsoDate(),
+    todayIsoDate,
     now: new Date(),
   };
 }

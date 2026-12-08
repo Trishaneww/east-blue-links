@@ -15,7 +15,9 @@
     "db:up": "docker compose up -d postgres",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
-    "token": "node -e \"console.log(require('node:crypto').randomBytes(32).toString('base64url'))\""
+    "token": "node -e \"console.log(require('node:crypto').randomBytes(32).toString('base64url'))\"",
+    "test": "vitest run",
+    "test:watch": "vitest"
   },
   "dependencies": {
     "@date-fns/tz": "1.5.0",
@@ -47,6 +49,7 @@
     "eslint-config-next": "16.5.0",
     "shadcn": "4.24.1",
     "tailwindcss": "4.3.3",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vitest": "5.1.2"
   }
 }

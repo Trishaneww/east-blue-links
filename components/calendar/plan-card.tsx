@@ -2,9 +2,11 @@ import { Lock } from "lucide-react";
 import Link from "next/link";
 
 import { PlanDot } from "@/components/calendar/plan-dot";
+import { FriendAvatarStack } from "@/components/friend-avatar-stack";
 import { formatCrewMemberName, type CrewMember } from "@/lib/crew";
 import { formatEventDates, formatEventTime } from "@/lib/event-schedule";
 import type { CalendarEvent } from "@/lib/events";
+import { listGoingFriendIds } from "@/lib/rsvps";
 
 interface PlanCardProps {
   event: CalendarEvent;
@@ -29,9 +31,16 @@ export function PlanCard({ event, crewMembersById }: PlanCardProps) {
       <p className="mt-0.5 ml-4 truncate text-label text-ink-muted">
         {event.location ? `${event.location} · added by ${creatorName}` : `Added by ${creatorName}`}
       </p>
-      <p className="mt-2.5 ml-4 text-label text-ink-secondary tabular-nums">
-        {event.type === "trip" ? formatEventDates(event) : formatEventTime(event)}
-      </p>
+      <div className="mt-2.5 ml-4 flex items-center justify-between gap-3">
+        <p className="text-label text-ink-secondary tabular-nums">
+          {event.type === "trip" ? formatEventDates(event) : formatEventTime(event)}
+        </p>
+        <FriendAvatarStack
+          friendIds={listGoingFriendIds(event)}
+          crewMembersById={crewMembersById}
+          label="Going"
+        />
+      </div>
     </Link>
   );
 }

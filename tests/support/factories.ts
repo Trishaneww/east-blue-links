@@ -38,6 +38,7 @@ export function buildCrewMember(
     homeFrom: '2026-12-01',
     homeTo: '2027-01-31',
     hasOnboarded: true,
+    hasEmailOptIn: true,
     ...overrides,
   };
 }

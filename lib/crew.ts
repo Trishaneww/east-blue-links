@@ -14,6 +14,7 @@ export interface CrewMember {
   homeFrom: string | null;
   homeTo: string | null;
   hasOnboarded: boolean;
+  hasEmailOptIn: boolean;
 }
 
 export const listCrewMembers = cache(async (): Promise<CrewMember[]> => {
@@ -32,6 +33,7 @@ export const listCrewMembers = cache(async (): Promise<CrewMember[]> => {
       homeFrom: profile?.homeFrom ?? null,
       homeTo: profile?.homeTo ?? null,
       hasOnboarded: Boolean(profile?.onboardedAt),
+      hasEmailOptIn: profile?.hasEmailOptIn ?? true,
     };
   });
 });

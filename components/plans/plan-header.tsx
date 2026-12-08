@@ -15,13 +15,13 @@ import { formatNameList, formatTimestampMonthDay } from '@/lib/formatters';
 interface PlanHeaderProps {
   event: CalendarEvent;
   crewMembersById: Map<string, CrewMember>;
-  editButton: ReactNode;
+  actionButtons: ReactNode;
 }
 
 export function PlanHeader({
   event,
   crewMembersById,
-  editButton,
+  actionButtons,
 }: PlanHeaderProps) {
   const theme = findTripTheme(event);
   const creatorName = formatCrewMemberName(crewMembersById, event.createdBy);
@@ -36,7 +36,7 @@ export function PlanHeader({
     <header className="rounded-xl border border-border bg-panel px-5 pt-5 pb-7 lg:mt-8 lg:px-8 lg:pt-6">
       <div className="flex justify-between">
         <BackButton />
-        {editButton}
+        <div className="flex gap-2">{actionButtons}</div>
       </div>
       <p
         className="mt-8 text-[11px] font-medium text-ink-muted"

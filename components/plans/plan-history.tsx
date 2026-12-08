@@ -12,7 +12,7 @@ interface PlanHistoryProps {
 
 export function PlanHistory({ entries, crewMembersById }: PlanHistoryProps) {
   return (
-    <section className="rounded-xl border border-border p-4">
+    <section className="rounded-xl border border-border bg-background p-4">
       <h2 className="mb-3 text-body font-medium tracking-normal text-ink">
         History
       </h2>

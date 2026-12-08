@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { formatEventWhen } from '@/lib/event-schedule';
+import { findNextUpEvent, formatEventWhen } from '@/lib/event-schedule';
 import { buildCalendarEvent } from '../support/factories';
 
 describe('formatEventWhen', () => {
@@ -28,5 +28,18 @@ describe('formatEventWhen', () => {
         }),
       ),
     ).toBe('from Sun, Jan 3 – Wed, Jan 6');
+  });
+});
+
+describe('findNextUpEvent', () => {
+  it('finds the soonest plan that hasn’t ended, including a trip underway', () => {
+    const ended = buildCalendarEvent({ title: 'Ended', startDate: '2026-12-19', endDate: '2026-12-19' });
+    const trip = buildCalendarEvent({ title: 'Trip', type: 'trip', startDate: '2026-12-18', endDate: '2026-12-22' });
+    const later = buildCalendarEvent({ title: 'Later', startDate: '2026-12-23', endDate: '2026-12-23' });
+    expect(findNextUpEvent([ended, trip, later], '2026-12-20')?.title).toBe('Trip');
+  });
+
+  it('is null when nothing is coming up', () => {
+    expect(findNextUpEvent([], '2026-12-20')).toBeNull();
   });
 });

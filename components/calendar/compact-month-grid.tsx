@@ -20,7 +20,7 @@ export function CompactMonthGrid({
   events,
 }: CompactMonthGridProps) {
   return (
-    <div className="rounded-xl border border-border p-3">
+    <div className="rounded-xl border border-border bg-background p-3">
       <div className="mb-1.5 grid grid-cols-7 text-center text-[11px] font-medium text-ink-muted">
         {WEEKDAY_INITIALS.map((initial, index) => (
           <span key={index}>{initial}</span>

@@ -47,6 +47,8 @@ export default defineConfig({
           env: {
             DATABASE_URL: buildTestDatabaseUrl(),
             FRIENDS: JSON.stringify(TEST_FRIENDS),
+            APP_URL: 'https://eastblue.test',
+            SESSION_SECRET: 'test-session-secret-that-is-at-least-32-characters',
           },
         },
       },

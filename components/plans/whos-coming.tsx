@@ -24,7 +24,7 @@ export function WhosComing({
   crewMembersById,
 }: WhosComingProps) {
   return (
-    <section className="rounded-xl border border-border p-4">
+    <section className="rounded-xl border border-border bg-background p-4">
       <div className="flex items-baseline justify-between">
         <h2 className="text-body font-medium tracking-normal text-ink">
           Who’s coming

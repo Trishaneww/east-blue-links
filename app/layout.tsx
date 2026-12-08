@@ -27,7 +27,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" className={inter.variable}>
       <body className="min-h-dvh">
         {children}
-        <Toaster position="top-center" />
+        <Toaster position="bottom-right" mobileOffset={{ bottom: "calc(env(safe-area-inset-bottom) + 76px)" }} />
       </body>
     </html>
   );

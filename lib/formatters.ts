@@ -128,6 +128,10 @@ export function formatQuantity(count: number, noun: string) {
   return count === 1 ? `1 ${noun}` : `${count} ${noun}s`;
 }
 
+export function formatDaysLeft(daysLeft: number) {
+  return daysLeft === 0 ? "Today" : formatQuantity(daysLeft, "day");
+}
+
 export function formatNameList(names: string[]) {
   if (names.length <= 1) return names.join("");
   return `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`;

@@ -37,7 +37,7 @@ export function RsvpButtons({ eventId, savedStatus, size }: RsvpButtonsProps) {
             onClick={() => answer(rsvpStatus)}
             className={cn(
               'w-full text-sm',
-              size === 'large' ? 'h-11' : 'h-[34px] text-[13px]',
+              size === 'large' ? 'h-9' : 'h-[34px] text-[13px]',
               !isSelected && 'border-divider',
             )}
           >

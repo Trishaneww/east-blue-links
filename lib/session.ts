@@ -1,5 +1,6 @@
 import "server-only";
 import { createHmac } from "node:crypto";
+import { cookies } from "next/headers";
 import { z } from "zod";
 
 import { isMatchingSecret } from "@/lib/secure-compare";
@@ -14,6 +15,16 @@ const sessionSchema = z.object({
 });
 
 export type Session = z.infer<typeof sessionSchema>;
+
+export async function startSession(friendId: string, tokenVersion: number) {
+  (await cookies()).set(SESSION_COOKIE_NAME, buildSessionCookieValue(friendId, tokenVersion), {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
+    path: "/",
+    expires: SESSION_EXPIRES_AT,
+  });
+}
 
 export function buildSessionCookieValue(friendId: string, tokenVersion: number) {
   const session: Session = { friendId, tokenVersion, expiresAt: SESSION_EXPIRES_AT.getTime() };

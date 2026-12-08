@@ -3,6 +3,7 @@ import { CalendarRange, ChevronLeft, ChevronRight } from 'lucide-react';
 import { RoundLinkButton } from '@/components/calendar/round-link-button';
 import { WeekAgenda } from '@/components/calendar/week-agenda';
 import { WeekStrip } from '@/components/calendar/week-strip';
+import { CountdownPills } from '@/components/countdown-pills';
 import {
   clampToCalendar,
   findAdjacentWeekStartDates,
@@ -44,6 +45,7 @@ export function PhoneHome({
           {formatQuantity(weekEvents.length, 'plan')} this week.
         </span>
       </h1>
+      <CountdownPills todayIsoDate={todayIsoDate} includesCalendarEnd={false} />
       <div className="flex items-center justify-between">
         <p className="text-sm font-medium text-ink tabular-nums">
           {formatWeekRange(weekStartDate, weekEndDate)}

@@ -6,6 +6,7 @@ import { EditPlanButton } from "@/components/plans/edit-plan-button";
 import { PlanHeader } from "@/components/plans/plan-header";
 import { PlanHistory } from "@/components/plans/plan-history";
 import { PlanNotes } from "@/components/plans/plan-notes";
+import { PlanPhotos } from "@/components/plans/plan-photos";
 import { RsvpConfirmationToast } from "@/components/plans/rsvp-confirmation-toast";
 import { RsvpSection } from "@/components/plans/rsvp-section";
 import { WhosComing } from "@/components/plans/whos-coming";
@@ -14,6 +15,7 @@ import { listActivityEntries } from "@/lib/activity";
 import { buildCrewMembersById, listCrewMembers } from "@/lib/crew";
 import { requireCurrentFriend } from "@/lib/current-friend";
 import { findVisibleEvent } from "@/lib/events";
+import { listPlanPhotos } from "@/lib/photos";
 import { buildPlanFormFromEvent, listLockedInviteeIds } from "@/lib/plan-form";
 import { findRsvpStatus, groupRsvpsByStatus, listPlanAudienceIds } from "@/lib/rsvps";
 import { rsvpStatusParamSchema } from "@/lib/validation";
@@ -24,10 +26,11 @@ export default async function PlanPage({ params, searchParams }: PageProps<"/pla
   if (!eventIdParse.success) notFound();
   const eventId = eventIdParse.data;
 
-  const [event, crewMembers, historyEntries] = await Promise.all([
+  const [event, crewMembers, historyEntries, planPhotos] = await Promise.all([
     findVisibleEvent(friend.id, eventId),
     listCrewMembers(),
     listActivityEntries(friend.id, { eventId, limit: ACTIVITY_FEED_LIMIT }),
+    listPlanPhotos(eventId),
   ]);
   if (!event) notFound();
   const crewMembersById = buildCrewMembersById(crewMembers);
@@ -66,6 +69,9 @@ export default async function PlanPage({ params, searchParams }: PageProps<"/pla
             </div>
           )}
           <div className="order-4">
+            <PlanPhotos eventId={event.id} planPhotos={planPhotos} crewMembersById={crewMembersById} />
+          </div>
+          <div className="order-5">
             <PlanHistory entries={historyEntries} crewMembersById={crewMembersById} />
           </div>
         </div>

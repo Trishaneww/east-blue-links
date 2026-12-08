@@ -15,10 +15,12 @@ import {
   uuid,
 } from 'drizzle-orm/pg-core';
 
-import { ACTIVITY_ACTIONS, RSVP_STATUSES } from '@/constants/activity';
+import { ACTIVITY_ACTIONS } from '@/constants/activity';
+import { AVAILABILITY_STATUSES } from '@/constants/availability';
 import { AVATAR_OPTIONS, type AvatarId } from '@/constants/avatars';
 import { CALENDAR_END_DATE, CALENDAR_START_DATE } from '@/constants/calendar';
 import { EVENT_TYPES, EVENT_VISIBILITIES } from '@/constants/events';
+import { RSVP_STATUSES } from '@/constants/rsvps';
 
 export const eventTypeEnum = pgEnum('event_type', EVENT_TYPES);
 export const eventVisibilityEnum = pgEnum(
@@ -26,11 +28,10 @@ export const eventVisibilityEnum = pgEnum(
   EVENT_VISIBILITIES,
 );
 export const rsvpStatusEnum = pgEnum('rsvp_status', RSVP_STATUSES);
-export const availabilityStatusEnum = pgEnum('availability_status', [
-  'free',
-  'busy',
-  'away',
-]);
+export const availabilityStatusEnum = pgEnum(
+  'availability_status',
+  AVAILABILITY_STATUSES,
+);
 export const activityActionEnum = pgEnum('activity_action', ACTIVITY_ACTIONS);
 
 const AVATAR_SQL_LIST = AVATAR_OPTIONS.map((avatar) => `'${avatar.id}'`).join(

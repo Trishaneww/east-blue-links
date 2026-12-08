@@ -45,7 +45,7 @@ export function PlanHeader({
         {formatEventTypeLabel(event)}
       </p>
       <h1
-        className="mt-1.5 text-[40px] leading-tight tracking-[-0.03em] text-ink"
+        className="mt-1.5 text-[40px] leading-tight tracking-[-0.02em] text-ink"
         style={{ color: theme?.textColor }}
       >
         {event.title}

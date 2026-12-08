@@ -23,11 +23,11 @@ export function ProfileSheet({ settings, children }: ProfileSheetProps) {
     <Sheet open={profile.isOpen} onOpenChange={profile.changeIsOpen}>
       <SheetTrigger asChild>{children}</SheetTrigger>
       <SheetContent className="data-[side=right]:w-full data-[side=right]:sm:max-w-md">
-        <SheetHeader>
+        <SheetHeader className="px-6 pt-6">
           <SheetTitle className="text-title text-ink">Your profile</SheetTitle>
           <SheetDescription>Changes show up for the whole crew.</SheetDescription>
         </SheetHeader>
-        <div className="flex grow flex-col gap-6 overflow-y-auto px-4">
+        <div className="flex grow flex-col gap-6 overflow-y-auto px-6">
           <HomeDatesFields form={form} update={update} />
           <section>
             <h3 className="mb-3 text-label font-medium text-ink">Avatar</h3>
@@ -44,8 +44,8 @@ export function ProfileSheet({ settings, children }: ProfileSheetProps) {
             onCheckedChange={(hasEmailOptIn) => update({ hasEmailOptIn })}
           />
         </div>
-        <SheetFooter>
-          <Button size="lg" className="h-12 w-full text-body" disabled={profile.isPending} onClick={profile.save}>
+        <SheetFooter className="px-6">
+          <Button size="lg" className="w-full" disabled={profile.isPending} onClick={profile.save}>
             Save changes
           </Button>
         </SheetFooter>

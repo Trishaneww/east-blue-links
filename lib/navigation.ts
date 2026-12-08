@@ -1,3 +1,9 @@
+import { CALENDAR_PATH_PREFIXES } from '@/constants/navigation';
+
 export function isActivePath(pathname: string, href: string) {
-  return href === "/" ? pathname === "/" || pathname.startsWith("/calendar") : pathname.startsWith(href);
+  if (href !== '/') return pathname.startsWith(href);
+  return (
+    pathname === '/' ||
+    CALENDAR_PATH_PREFIXES.some((prefix) => pathname.startsWith(prefix))
+  );
 }

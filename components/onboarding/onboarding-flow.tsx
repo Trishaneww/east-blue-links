@@ -54,7 +54,7 @@ export function OnboardingFlow({ currentFriend, owner, crewSize, initialForm, in
 
       <Button
         size="lg"
-        className="mt-auto h-12 w-full text-body lg:mt-10"
+        className="mt-auto w-full lg:mt-10"
         disabled={isPending || (step === "avatar" && !form.avatarId)}
         onClick={onboarding.continueFromStep}
       >

@@ -15,6 +15,20 @@
       "when": 1796659881979,
       "tag": "0001_profiles_onboarded_complete",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796675659549,
+      "tag": "0002_events_visibility",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796678307525,
+      "tag": "0003_rename_hangout_to_link",
+      "breakpoints": true
     }
   ]
 }

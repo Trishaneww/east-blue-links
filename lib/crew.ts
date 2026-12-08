@@ -1,9 +1,10 @@
-import "server-only";
+import 'server-only';
+import { cache } from 'react';
 
-import type { AvatarId } from "@/constants/avatars";
-import { db } from "@/db/client";
-import { profiles } from "@/db/schema";
-import { getFriends } from "@/lib/friends";
+import type { AvatarId } from '@/constants/avatars';
+import { db } from '@/db/client';
+import { profiles } from '@/db/schema';
+import { getFriends } from '@/lib/friends';
 
 export interface CrewMember {
   id: string;
@@ -14,9 +15,11 @@ export interface CrewMember {
   hasOnboarded: boolean;
 }
 
-export async function listCrewMembers(): Promise<CrewMember[]> {
+export const listCrewMembers = cache(async (): Promise<CrewMember[]> => {
   const profileRows = await db.select().from(profiles);
-  const profilesByFriendId = new Map(profileRows.map((profile) => [profile.friendId, profile]));
+  const profilesByFriendId = new Map(
+    profileRows.map((profile) => [profile.friendId, profile]),
+  );
 
   return getFriends().map((friend) => {
     const profile = profilesByFriendId.get(friend.id);
@@ -29,6 +32,17 @@ export async function listCrewMembers(): Promise<CrewMember[]> {
       hasOnboarded: Boolean(profile?.onboardedAt),
     };
   });
+});
+
+export function buildCrewMembersById(crewMembers: CrewMember[]) {
+  return new Map(crewMembers.map((crewMember) => [crewMember.id, crewMember]));
+}
+
+export function formatCrewMemberName(
+  crewMembersById: Map<string, CrewMember>,
+  friendId: string,
+) {
+  return crewMembersById.get(friendId)?.name ?? 'someone';
 }
 
 export function findCrewMember(crewMembers: CrewMember[], friendId: string) {
@@ -39,6 +53,6 @@ export function findCrewMember(crewMembers: CrewMember[], friendId: string) {
 
 export function findCrewOwner(crewMembers: CrewMember[]) {
   const owner = crewMembers.find((member) => member.isOwner);
-  if (!owner) throw new Error("The crew has no owner");
+  if (!owner) throw new Error('The crew has no owner');
   return owner;
 }

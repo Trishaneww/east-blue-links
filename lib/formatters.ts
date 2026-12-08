@@ -1,4 +1,10 @@
-import { differenceInMinutes, format, isSameMonth, parseISO } from "date-fns";
+import {
+  differenceInCalendarDays,
+  differenceInMinutes,
+  format,
+  isSameMonth,
+  parseISO,
+} from "date-fns";
 
 import { convertToCalendarTimeZone } from "@/lib/time-zone";
 
@@ -54,6 +60,30 @@ export function formatShortWeekday(isoDate: string) {
   return format(parseISO(isoDate), "EEE");
 }
 
+export function formatNarrowWeekday(isoDate: string) {
+  return format(parseISO(isoDate), "EEEEE");
+}
+
+/** Formats dates as weekday spans, joining back-to-back days: "Sun – Wed, Fri". */
+export function formatWeekdaySpans(isoDates: string[]) {
+  const spans: string[][] = [];
+  for (const isoDate of isoDates) {
+    const lastSpan = spans.at(-1);
+    const isNextDay =
+      lastSpan &&
+      differenceInCalendarDays(parseISO(isoDate), parseISO(lastSpan.at(-1)!)) === 1;
+    if (isNextDay) lastSpan.push(isoDate);
+    else spans.push([isoDate]);
+  }
+  return spans
+    .map((span) =>
+      span.length === 1
+        ? formatShortWeekday(span[0])
+        : `${formatShortWeekday(span[0])} – ${formatShortWeekday(span.at(-1)!)}`,
+    )
+    .join(", ");
+}
+
 export function formatMonthYear(isoDate: string) {
   return format(parseISO(isoDate), "MMMM yyyy");
 }
@@ -61,6 +91,11 @@ export function formatMonthYear(isoDate: string) {
 export function formatWeekRange(startDate: string, endDate: string) {
   const isWithinOneMonth = isSameMonth(parseISO(startDate), parseISO(endDate));
   return `${formatLongMonthDay(startDate)} – ${isWithinOneMonth ? formatDayOfMonth(endDate) : formatLongMonthDay(endDate)}`;
+}
+
+export function formatCompactWeekRange(startDate: string, endDate: string) {
+  const isWithinOneMonth = isSameMonth(parseISO(startDate), parseISO(endDate));
+  return `${formatMonthDay(startDate)}–${isWithinOneMonth ? formatDayOfMonth(endDate) : formatMonthDay(endDate)}`;
 }
 
 export function formatWeekdayDateRange(startDate: string, endDate: string) {

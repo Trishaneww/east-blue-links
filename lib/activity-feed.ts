@@ -71,7 +71,7 @@ export function describeActivityEntry(
       };
     case 'photo':
       return {
-        verb: 'added a photo to',
+        verb: formatPhotoVerb(Number(changes.count?.[1] ?? 1)),
         subject,
         isSubjectDeleted: false,
         diffs: [],
@@ -221,4 +221,8 @@ function formatVisibilityLabel(visibility: unknown) {
     EVENT_VISIBILITY_OPTIONS.find((option) => option.value === visibility)
       ?.label ?? String(visibility)
   );
+}
+
+function formatPhotoVerb(photoCount: number) {
+  return photoCount > 1 ? `added ${photoCount} photos to` : 'added a photo to';
 }

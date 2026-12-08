@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import {
   formatCompactWeekRange,
+  formatDaysLeft,
   formatNarrowWeekday,
   formatWeekdaySpans,
 } from '@/lib/formatters';
@@ -37,5 +38,13 @@ describe('formatCompactWeekRange', () => {
 describe('formatNarrowWeekday', () => {
   it('formats a single weekday letter', () => {
     expect(formatNarrowWeekday('2026-12-23')).toBe('W');
+  });
+});
+
+describe('formatDaysLeft', () => {
+  it('says today, one day or several', () => {
+    expect(formatDaysLeft(0)).toBe('Today');
+    expect(formatDaysLeft(1)).toBe('1 day');
+    expect(formatDaysLeft(12)).toBe('12 days');
   });
 });

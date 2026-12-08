@@ -69,7 +69,7 @@ export default async function PlanPage({ params, searchParams }: PageProps<"/pla
             </div>
           )}
           <div className="order-4">
-            <PlanPhotos eventId={event.id} planPhotos={planPhotos} crewMembersById={crewMembersById} />
+            <PlanPhotos eventId={event.id} currentFriendId={friend.id} planPhotos={planPhotos} crewMembersById={crewMembersById} />
           </div>
           <div className="order-5">
             <PlanHistory entries={historyEntries} crewMembersById={crewMembersById} />

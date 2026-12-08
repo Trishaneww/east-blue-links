@@ -1,6 +1,7 @@
+import { del } from '@vercel/blob';
 import { afterAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { addPhotos } from '@/actions/photos';
+import { addPhotos, deletePhoto } from '@/actions/photos';
 import { db } from '@/db/client';
 import { activity, photos } from '@/db/schema';
 import { requireCurrentFriend } from '@/lib/current-friend';
@@ -8,6 +9,7 @@ import { authorizePhotoUpload } from '@/lib/photo-records';
 import { listScrapbookPhotos } from '@/lib/photos';
 import { insertEvent, resetDatabase } from '../support/database';
 
+vi.mock('@vercel/blob', () => ({ del: vi.fn() }));
 vi.mock('next/cache', () => ({ revalidatePath: vi.fn() }));
 vi.mock('@/lib/current-friend', () => ({ requireCurrentFriend: vi.fn() }));
 
@@ -24,6 +26,7 @@ function buildUploadedPhoto(eventId: string, photoId: string) {
 }
 
 beforeEach(async () => {
+  vi.clearAllMocks();
   await resetDatabase();
   signInAs('justin');
 });
@@ -64,6 +67,34 @@ describe('addPhotos', () => {
 
     await expect(addPhotos(hiddenEvent.id, [buildUploadedPhoto(hiddenEvent.id, 'a')])).rejects.toThrow();
     expect(await db.select().from(photos)).toEqual([]);
+  });
+});
+
+describe('deletePhoto', () => {
+  it('deletes the uploader’s own photo and its file', async () => {
+    const event = await insertEvent();
+    const uploadedPhoto = buildUploadedPhoto(event.id, 'a');
+    const [savedPhoto] = await db
+      .insert(photos)
+      .values({ eventId: event.id, ...uploadedPhoto, uploadedBy: 'justin' })
+      .returning();
+
+    await deletePhoto(savedPhoto.id);
+
+    expect(await db.select().from(photos)).toEqual([]);
+    expect(del).toHaveBeenCalledWith(uploadedPhoto.url);
+  });
+
+  it('refuses to delete someone else’s photo', async () => {
+    const event = await insertEvent();
+    const [savedPhoto] = await db
+      .insert(photos)
+      .values({ eventId: event.id, ...buildUploadedPhoto(event.id, 'a'), uploadedBy: 'trishane' })
+      .returning();
+
+    await expect(deletePhoto(savedPhoto.id)).rejects.toThrow();
+    expect(await db.select({ id: photos.id }).from(photos)).toEqual([{ id: savedPhoto.id }]);
+    expect(del).not.toHaveBeenCalled();
   });
 });
 

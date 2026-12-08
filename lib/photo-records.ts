@@ -1,5 +1,7 @@
 import 'server-only';
 
+import { del } from '@vercel/blob';
+import { and, eq } from 'drizzle-orm';
 import { z } from 'zod';
 
 import {
@@ -58,4 +60,23 @@ export async function recordPhotos(friendId: string, eventId: string, uploadedPh
       changes: { count: [null, parsedPhotos.length] },
     });
   });
+}
+
+/**
+ * Deletes one of the friend's own photos, then its file in Blob.
+ * A failed file delete is logged, not thrown: the photo is already gone from the app, and a stray file harms nothing.
+ */
+export async function deleteUploadedPhoto(friendId: string, photoId: string) {
+  const parsedPhotoId = z.uuid().parse(photoId);
+  const [deletedPhoto] = await db
+    .delete(photos)
+    .where(and(eq(photos.id, parsedPhotoId), eq(photos.uploadedBy, friendId)))
+    .returning({ url: photos.url });
+  if (!deletedPhoto) throw new Error('No photo of yours to delete');
+
+  try {
+    await del(deletedPhoto.url);
+  } catch (err) {
+    console.error('Could not delete the photo file', err);
+  }
 }

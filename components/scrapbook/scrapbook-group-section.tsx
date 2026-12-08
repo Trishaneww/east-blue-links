@@ -8,10 +8,11 @@ import { cn } from '@/lib/utils';
 
 interface ScrapbookGroupSectionProps {
   scrapbookGroup: ScrapbookGroup;
+  currentFriendId: string;
   crewMembersById: Map<string, CrewMember>;
 }
 
-export function ScrapbookGroupSection({ scrapbookGroup, crewMembersById }: ScrapbookGroupSectionProps) {
+export function ScrapbookGroupSection({ scrapbookGroup, currentFriendId, crewMembersById }: ScrapbookGroupSectionProps) {
   const { event, photos } = scrapbookGroup;
   const { shownPhotos, hiddenPhotoCount, hasFeaturedPhoto } = buildScrapbookPreview(photos);
 
@@ -30,6 +31,7 @@ export function ScrapbookGroupSection({ scrapbookGroup, crewMembersById }: Scrap
             <PhotoTile
               key={photo.id}
               photo={photo}
+              currentFriendId={currentFriendId}
               crewMembersById={crewMembersById}
               sizes={isFeatured ? '(min-width: 1024px) 380px, 66vw' : '(min-width: 1024px) 190px, 33vw'}
               className={cn(isFeatured && 'col-span-2 row-span-2')}

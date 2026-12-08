@@ -7,6 +7,12 @@ export const RSVP_BUTTON_LABELS: Record<RsvpStatus, string> = {
   cant: 'Can’t',
 };
 
+export const RSVP_CONFIRMATION_MESSAGES: Record<RsvpStatus, string> = {
+  in: 'You’re in. See you there.',
+  maybe: 'Marked you as a maybe.',
+  cant: 'Got it, you can’t make this one.',
+};
+
 export const RSVP_GROUPS = ['in', 'maybe', 'cant', 'unanswered'] as const;
 export type RsvpGroup = (typeof RSVP_GROUPS)[number];
 

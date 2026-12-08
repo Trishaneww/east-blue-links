@@ -14,7 +14,7 @@ export default async function AdminPage() {
       <h1 className="text-headline leading-tight text-ink lg:mt-12">
         Links. <span className="text-headline-grey">Send each friend their own by iMessage.</span>
       </h1>
-      <ul className="mt-6 max-w-2xl divide-y divide-divider rounded-xl border border-border">
+      <ul className="mt-6 max-w-2xl divide-y divide-divider rounded-xl border border-border bg-background">
         {crewMembers.map((crewMember) => (
           <CrewLinkRow
             key={crewMember.id}

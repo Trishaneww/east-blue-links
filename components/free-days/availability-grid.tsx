@@ -25,7 +25,7 @@ export function AvailabilityGrid({
 }: AvailabilityGridProps) {
   const allFreeDateSet = new Set(allFreeDates);
   return (
-    <section className="rounded-xl border border-border px-3 py-3.5 lg:px-5 lg:py-4">
+    <section className="rounded-xl border border-border bg-background px-3 py-3.5 lg:px-5 lg:py-4">
       <div className="grid grid-cols-[70px_repeat(7,minmax(0,1fr))] items-center gap-[5px] lg:grid-cols-[104px_repeat(7,minmax(0,1fr))] lg:gap-1.5">
         <span />
         {weekDates.map((date) => (

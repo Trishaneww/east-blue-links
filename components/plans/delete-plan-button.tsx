@@ -1,5 +1,7 @@
 'use client';
 
+import { Trash2 } from 'lucide-react';
+
 import { Button } from '@/components/ui/button';
 import { EVENT_TYPE_LABELS, type EventType } from '@/constants/events';
 import { usePlanDeletion } from '@/hooks/use-plan-deletion';
@@ -16,20 +18,18 @@ export function DeletePlanButton({
   type,
 }: DeletePlanButtonProps) {
   const { isPending, deletePlan } = usePlanDeletion();
+  const label = `Delete ${EVENT_TYPE_LABELS[type].toLowerCase()}`;
 
   return (
-    <div>
-      <Button
-        variant="outline"
-        disabled={isPending}
-        onClick={() => deletePlan(eventId, title)}
-        className="h-[46px] w-full border-danger-border text-sm text-destructive hover:bg-destructive/5 hover:text-destructive"
-      >
-        Delete {EVENT_TYPE_LABELS[type].toLowerCase()}
-      </Button>
-      <p className="mt-2.5 text-center text-caption text-ink-muted">
-        Anyone can bring it back from Activity.
-      </p>
-    </div>
+    <Button
+      variant="outline"
+      aria-label={label}
+      title={`${label}. Anyone can bring it back from Activity.`}
+      disabled={isPending}
+      onClick={() => deletePlan(eventId, title)}
+      className="size-10 rounded-full bg-background text-destructive hover:bg-destructive/5 hover:text-destructive"
+    >
+      <Trash2 className="size-4" strokeWidth={1.8} />
+    </Button>
   );
 }

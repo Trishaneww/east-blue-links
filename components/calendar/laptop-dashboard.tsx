@@ -1,8 +1,8 @@
 import { ActivityPanel } from '@/components/activity/activity-panel';
-import { ChartRose } from '@/components/chart-rose';
 import { MonthPlanner } from '@/components/calendar/month-planner';
 import { MonthSwitcher } from '@/components/calendar/month-switcher';
 import { PlanSearchField } from '@/components/calendar/plan-search-field';
+import { WaitingOnYou } from '@/components/calendar/waiting-on-you';
 import { AddPlanButton } from '@/components/plans/add-plan-button';
 import type { ActivityEntry } from '@/lib/activity';
 import type { CrewMember } from '@/lib/crew';
@@ -15,6 +15,7 @@ interface LaptopDashboardProps {
   todayIsoDate: string;
   defaultPlanDate: string;
   events: CalendarEvent[];
+  waitingEvents: CalendarEvent[];
   activityEntries: ActivityEntry[];
   now: Date;
   crewMembers: CrewMember[];
@@ -27,6 +28,7 @@ export function LaptopDashboard({
   todayIsoDate,
   defaultPlanDate,
   events,
+  waitingEvents,
   activityEntries,
   now,
   crewMembers,
@@ -34,16 +36,15 @@ export function LaptopDashboard({
 }: LaptopDashboardProps) {
   return (
     <div className="relative hidden lg:block">
-      <ChartRose type="laptop" />
       <PlanSearchField />
-      <h1 className="mt-12 text-display tracking-[-0.025em] text-ink">
+      <h1 className="mt-12 text-display text-ink">
         {formatLongWeekday(todayIsoDate)},{' '}
         <span className="text-headline-grey">
           {formatLongMonthDay(todayIsoDate)}
         </span>
       </h1>
 
-      <div className="mt-12 flex items-center justify-between border-b border-divider pb-3">
+      <div className="mt-6 flex items-center justify-between border-b border-divider pb-3">
         <h2 className="text-title text-ink">Your overview</h2>
         <div className="flex gap-2">
           <MonthSwitcher monthStartDate={monthStartDate} />
@@ -65,7 +66,11 @@ export function LaptopDashboard({
             crewMembersById={crewMembersById}
           />
         </div>
-        <div className="min-w-0 flex-[1_1_300px] rounded-xl bg-panel px-6 py-[22px]">
+        <div className="flex min-w-0 flex-[1_1_300px] flex-col gap-9 rounded-xl bg-panel px-6 py-[22px]">
+          <WaitingOnYou
+            waitingEvents={waitingEvents}
+            crewMembersById={crewMembersById}
+          />
           <ActivityPanel
             entries={activityEntries}
             now={now}

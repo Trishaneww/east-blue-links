@@ -11,6 +11,7 @@ import {
   formatShortTimeOfDay,
   formatTimeRange,
   formatWeekdayDateRange,
+  formatWeekdayMonthDay,
 } from '@/lib/formatters';
 import { findDayTheme } from '@/lib/themes';
 
@@ -53,6 +54,13 @@ export function formatEventTime(event: CalendarEvent) {
 export function formatEventShortTime(event: CalendarEvent) {
   if (event.isAllDay || !event.startTime) return 'All day';
   return formatShortTimeOfDay(event.startTime);
+}
+
+export function formatEventWhen(event: CalendarEvent) {
+  if (event.type === 'trip') return `from ${formatEventDates(event)}`;
+  const day = `on ${formatWeekdayMonthDay(event.startDate)}`;
+  if (event.isAllDay || !event.startTime) return day;
+  return `${day} at ${formatShortTimeOfDay(event.startTime)}`;
 }
 
 export function formatEventDates(event: CalendarEvent) {

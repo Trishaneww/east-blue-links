@@ -1,4 +1,3 @@
-import { ChartRose } from '@/components/chart-rose';
 import { CompactMonthGrid } from '@/components/calendar/compact-month-grid';
 import { MonthTabs } from '@/components/calendar/month-tabs';
 import { TripCard } from '@/components/calendar/trip-card';
@@ -26,7 +25,6 @@ export function PhoneMonth({
 
   return (
     <div className="flex flex-col gap-[18px] lg:hidden">
-      <ChartRose type="phone" />
       <h1 className="text-page-title text-ink">
         {month.label}.{' '}
         <span className="text-headline-grey">

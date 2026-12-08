@@ -1,6 +1,5 @@
 import { CalendarRange, ChevronLeft, ChevronRight } from 'lucide-react';
 
-import { ChartRose } from '@/components/chart-rose';
 import { RoundLinkButton } from '@/components/calendar/round-link-button';
 import { WeekAgenda } from '@/components/calendar/week-agenda';
 import { WeekStrip } from '@/components/calendar/week-strip';
@@ -39,7 +38,6 @@ export function PhoneHome({
 
   return (
     <div className="flex flex-col gap-[18px] lg:hidden">
-      <ChartRose type="phone" />
       <h1 className="text-page-title text-ink">
         Hi {friendName}.{' '}
         <span className="text-headline-grey">

@@ -8,18 +8,21 @@ import { MAX_PHOTOS_PER_UPLOAD } from '@/constants/photos';
 import { formatQuantity } from '@/lib/formatters';
 import { uploadPhoto } from '@/lib/photo-uploads';
 
-export function usePhotoUpload(eventId: string) {
+export function usePhotoUpload() {
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const chosenEventIdRef = useRef<string | null>(null);
   const [isUploading, startTransition] = useTransition();
 
-  function choosePhotos() {
+  function choosePhotos(eventId: string) {
+    chosenEventIdRef.current = eventId;
     fileInputRef.current?.click();
   }
 
   function uploadChosenPhotos(event: ChangeEvent<HTMLInputElement>) {
     const photoFiles = [...(event.target.files ?? [])];
+    const eventId = chosenEventIdRef.current;
     event.target.value = '';
-    if (photoFiles.length === 0) return;
+    if (photoFiles.length === 0 || !eventId) return;
     if (photoFiles.length > MAX_PHOTOS_PER_UPLOAD) {
       toast.error(`Pick up to ${MAX_PHOTOS_PER_UPLOAD} photos at a time.`);
       return;

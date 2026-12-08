@@ -52,17 +52,19 @@ export function OnboardingFlow({ currentFriend, owner, crewSize, initialForm, in
       )}
       {step === "all-set" && <AllSetStep friendName={currentFriend.name} form={form} />}
 
-      <Button
-        size="lg"
-        className="mt-auto w-full lg:mt-10"
-        disabled={isPending || (step === "avatar" && !form.avatarId)}
-        onClick={onboarding.continueFromStep}
-      >
-        {formatContinueLabel(step, form.avatarId)}
-      </Button>
-      {step === "invite" && (
-        <p className="mt-3 text-center text-caption text-ink-muted">Takes about a minute. No password needed.</p>
-      )}
+      <div className="mt-auto pt-6 lg:mt-10 lg:pt-0">
+        <Button
+          size="lg"
+          className="w-full"
+          disabled={isPending || (step === "avatar" && !form.avatarId)}
+          onClick={onboarding.continueFromStep}
+        >
+          {formatContinueLabel(step, form.avatarId)}
+        </Button>
+        {step === "invite" && (
+          <p className="mt-3 text-center text-caption text-ink-muted">Takes about a minute. No password needed.</p>
+        )}
+      </div>
     </OnboardingScreen>
   );
 }

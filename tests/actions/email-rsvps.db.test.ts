@@ -50,6 +50,17 @@ describe('confirmEmailRsvp', () => {
     expect(await listRsvps()).toEqual([{ friendId: 'justin', status: 'maybe' }]);
   });
 
+  it('replaces the confirm page in history, so Back leaves the plan instead of reopening it', async () => {
+    const event = await insertEvent();
+
+    const redirectDigest = await confirmEmailRsvp(JUSTIN_TOKEN, event.id, buildAnswerForm('in')).then(
+      () => '',
+      (redirectError: { digest?: string }) => redirectError.digest ?? '',
+    );
+
+    expect(redirectDigest.split(';')[1]).toBe('replace');
+  });
+
   it('sends an unknown token to ask for a link, without saving anything', async () => {
     const event = await insertEvent();
 

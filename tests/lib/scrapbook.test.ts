@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import type { ScrapbookPhoto } from '@/lib/photos';
 import {
+  buildPhotoPlanOptions,
   buildScrapbookPreview,
   countPhotosByPlan,
   groupPhotosByPlan,
@@ -90,5 +91,20 @@ describe('countPhotosByPlan', () => {
     ]);
     expect(photoCounts.get('skating')).toBe(2);
     expect(photoCounts.get('bowling')).toBe(1);
+  });
+});
+
+describe('buildPhotoPlanOptions', () => {
+  it('labels each suggested plan with its dates and photo count', () => {
+    const photoPlanOptions = buildPhotoPlanOptions(
+      [SKATING, BOWLING],
+      [buildScrapbookPhoto('a', SKATING), buildScrapbookPhoto('b', SKATING)],
+      '2026-12-21',
+    );
+
+    expect(photoPlanOptions).toEqual([
+      { id: 'skating', title: 'Skating at Town Square!', datesLabel: 'Sun, Dec 20', photoCount: 2 },
+      { id: 'bowling', title: 'Bowling night', datesLabel: 'Wed, Dec 23', photoCount: 0 },
+    ]);
   });
 });
